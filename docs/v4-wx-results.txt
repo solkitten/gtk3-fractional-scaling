@@ -1,0 +1,30 @@
+REQUEST=1.0
+test-window=678x622 client=678x622 dwm=678x622 dpi=144
+color-ruler=150x60 @ 69,294 color-pixels=9000
+wx scale=1.000 dc=1.000 dpi=96x96 DIP=100 physical=100x40 bitmap=100x40 logical=100.000x40.000 label=145x18 button=100x32 menu=400x26 frame-client=400x300 panel=400x300 failed=0
+raster-cpu mean-ms=0.757 frames=40 bitmap=640x360
+wx-click=13,80
+REQUEST=1.25
+test-window=678x622 client=678x622 dwm=678x622 dpi=144
+color-ruler=150x60 @ 70,294 color-pixels=9000
+wx scale=1.250 dc=1.250 dpi=96x96 DIP=100 physical=125x50 bitmap=125x50 logical=100.000x40.000 label=145x18 button=100x32 menu=400x26 frame-client=400x300 panel=400x300 failed=0
+raster-cpu mean-ms=0.828 frames=40 bitmap=800x450
+wx-click=14,80
+REQUEST=1.5
+test-window=678x622 client=678x622 dwm=678x622 dpi=144
+color-ruler=150x59 @ 69,294 color-pixels=8850
+wx scale=1.500 dc=1.500 dpi=96x96 DIP=100 physical=150x60 bitmap=150x60 logical=100.000x40.000 label=145x18 button=100x32 menu=400x26 frame-client=400x300 panel=400x300 failed=0
+raster-cpu mean-ms=0.880 frames=40 bitmap=960x540
+wx-click=14,80
+REQUEST=1.75
+test-window=678x622 client=678x622 dwm=678x622 dpi=144
+color-ruler=150x60 @ 69,294 color-pixels=9000
+wx scale=1.750 dc=1.750 dpi=96x96 DIP=100 physical=175x70 bitmap=175x70 logical=100.000x40.000 label=145x18 button=100x32 menu=400x26 frame-client=400x300 panel=400x300 failed=0
+raster-cpu mean-ms=0.941 frames=40 bitmap=1120x630
+wx-click=13,80
+REQUEST=2.0
+test-window=678x622 client=678x622 dwm=678x622 dpi=144
+color-ruler=150x60 @ 69,294 color-pixels=9000
+wx scale=2.000 dc=2.000 dpi=96x96 DIP=100 physical=200x80 bitmap=200x80 logical=100.000x40.000 label=145x18 button=100x32 menu=400x26 frame-client=400x300 panel=400x300 failed=0
+raster-cpu mean-ms=1.055 frames=40 bitmap=1280x720
+wx-click=13,80

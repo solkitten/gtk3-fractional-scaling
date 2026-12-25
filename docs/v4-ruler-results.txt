@@ -1,0 +1,25 @@
+REQUEST=1.0
+test-window=600x450 client=600x450 dwm=600x450 dpi=144
+color-ruler=150x60 @ 30,30 color-pixels=9000
+ruler logical=400x300 GTK legacy=1 exact=1.000 cairo=1.000 physical=400x300
+click x=39.000 y=30.000 button=1
+REQUEST=1.25
+test-window=600x450 client=600x450 dwm=600x450 dpi=144
+color-ruler=150x60 @ 30,30 color-pixels=9000
+ruler logical=400x300 GTK legacy=1 exact=1.250 cairo=1.250 physical=500x375
+click x=39.000 y=30.000 button=1
+REQUEST=1.5
+test-window=600x450 client=600x450 dwm=600x450 dpi=144
+color-ruler=150x60 @ 30,30 color-pixels=9000
+ruler logical=400x300 GTK legacy=1 exact=1.500 cairo=1.500 physical=600x450
+click x=40.000 y=30.000 button=1
+REQUEST=1.75
+test-window=600x450 client=600x450 dwm=600x450 dpi=144
+color-ruler=150x60 @ 30,30 color-pixels=9000
+ruler logical=400x300 GTK legacy=1 exact=1.750 cairo=1.750 physical=700x525
+click x=39.000 y=30.000 button=1
+REQUEST=2.0
+test-window=600x450 client=600x450 dwm=600x450 dpi=144
+color-ruler=150x60 @ 30,30 color-pixels=9000
+ruler logical=400x300 GTK legacy=1 exact=2.000 cairo=2.000 physical=800x600
+click x=40.000 y=29.000 button=1

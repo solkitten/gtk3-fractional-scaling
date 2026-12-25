@@ -1,0 +1,39 @@
+--- a/src/gtk/window.cpp
++++ b/src/gtk/window.cpp
+@@ -36,6 +36,7 @@
+ #include "wx/sysopt.h"
+ #ifdef __WXGTK3__
+     #include "wx/gtk/dc.h"
++    #include <dlfcn.h>
+ #endif
+ 
+ #include <ctype.h>
+@@ -4656,6 +4657,28 @@
+ #if GTK_CHECK_VERSION(3,10,0)
+     if (m_widget && gtk_check_version(3,10,0) == NULL)
+     {
++        // This optional extension is supplied by the isolated GTK3 Wayland
++        // fractional-scale patch. Keep the system GTK3 ABI and fallback.
++        #ifdef __WXGTK3__
++        using RenderScale = double (*)(GdkWindow*);
++        static const auto getRenderScale =
++            reinterpret_cast<RenderScale>(dlsym(RTLD_DEFAULT, "gdk_window_get_render_scale"));
++        if (getRenderScale)
++        {
++            GdkWindow* win = gtk_widget_get_window(m_widget);
++            if (!win)
++            {
++                if (GtkWidget* top = gtk_widget_get_toplevel(m_widget))
++                    win = gtk_widget_get_window(top);
++            }
++            // The patched Wayland root reports the explicit WSLg fallback
++            // even before any toplevel is realized.
++            if (!win)
++                win = gdk_get_default_root_window();
++            if (win)
++                return getRenderScale(win);
++        }
++        #endif
+         scaleFactor = gtk_widget_get_scale_factor(m_widget);
+     }
+ #endif

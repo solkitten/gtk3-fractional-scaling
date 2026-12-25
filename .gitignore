@@ -1,0 +1,7 @@
+/build-work/
+/build/
+/prefix/
+/tools/
+*.tar.xz
+*.tar.bz2
+*.log

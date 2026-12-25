@@ -1,0 +1,15 @@
+Licensing notice
+
+The GTK3 patch incorporates and modifies GTK code. It is provided under the
+upstream GNU Library General Public License, version 2 or (at your option) any
+later version. The original GTK license text is in LICENSES/GTK3-LGPL-2.0.txt.
+
+The wxWidgets patch incorporates and modifies wxWidgets code. It follows the
+upstream wxWindows Library Licence, version 3.1 or later, including its
+exception. See LICENSES/wxWindows-3.1.txt and LICENSES/wxWidgets-LGPL.txt.
+The upstream GNU GPL text is included in LICENSES/wxWidgets-GPL.txt.
+
+The original build/test tools and documentation in this repository are
+provided under the GNU Library General Public License v2 or later.
+Upstream copyright notices are retained in the upstream sources; these
+patch files do not replace them.
