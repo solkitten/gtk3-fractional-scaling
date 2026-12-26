@@ -904,6 +904,32 @@
    self->priv->rendered_surface = gtk_icon_helper_load_surface (self, scale);
  }
  
+--- a/gtk/gtkpixelcache.c
++++ b/gtk/gtkpixelcache.c
+@@ -211,5 +211,5 @@
+        cache->surface_h < MAX(view_rect->height, surface_h * ALLOW_SMALLER_SIZE_FACTOR) ||
+        cache->surface_h > surface_h * ALLOW_LARGER_SIZE_FACTOR ||
+-       cache->surface_scale != gdk_window_get_scale_factor (window)))
++       cache->surface_scale != gdk_window_get_render_scale (window)))
+     {
+       cairo_surface_destroy (cache->surface);
+@@ -232,5 +232,5 @@
+       cache->surface_w = MAX (surface_w, 1);
+       cache->surface_h = MAX (surface_h, 1);
+-      cache->surface_scale = gdk_window_get_scale_factor (window);
++      cache->surface_scale = gdk_window_get_render_scale (window);
+ 
+       cache->surface =
+@@ -455,5 +455,9 @@
+       cairo_set_source_surface (cr, cache->surface,
+                                 cache->surface_x + view_rect->x + canvas_rect->x,
+                                 cache->surface_y + view_rect->y + canvas_rect->y);
++      /* Fractional logical offsets can land between device pixels. Copy
++       * the already rasterized surface without filtering the glyphs again. */
++      if (cache->surface_scale != (int) cache->surface_scale)
++        cairo_pattern_set_filter (cairo_get_source (cr), CAIRO_FILTER_NEAREST);
+       cairo_rectangle (cr, view_rect->x, view_rect->y,
+                        view_rect->width, view_rect->height);
 --- a/gtk/gtkwindow.c
 +++ b/gtk/gtkwindow.c
 @@ -204,6 +204,7 @@

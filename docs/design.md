@@ -6,6 +6,7 @@ GTK3 historically reports an integer widget/window scale. This patch separates t
 * WSLg's observed registry exposes the viewporter but not the fractional-scale manager. With this environment use the explicit process-local `GDK_FRACTIONAL_SCALE` fallback (range 1.0–8.0), matched to the actual desktop scale. A native protocol offer takes precedence.
 * The Wayland buffer is sized to the fractional physical resolution and the destination is the logical surface size. Cairo/SHM and EGL use the exact render scale. The legacy integer GTK API and old `scale=0` image semantics remain intact.
 * `gdk_window_get_render_scale()` is the optional exact-scale query. wxWidgets discovers it with `dlsym(RTLD_DEFAULT, ...)`; existing binaries use the legacy integer scale if the symbol is absent. The pre-realization root/toplevel fallback maintains stable content scale during first layout.
+* Scrolling widgets invalidate cached surfaces when the exact render scale changes. At fractional scale, Cairo copies the rasterized cache with nearest-neighbor sampling to avoid blurring text at subpixel offsets.
 * GLArea rechecks framebuffer dimensions; GPU readback/Cairo compositing and full EGL swaps remain conservative. The patch does not attempt to port an unrelated renderer.
 
 ## Prior art
